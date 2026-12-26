@@ -1,0 +1,27 @@
+services:
+  xiuchacha:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/backend/uploads
+    environment:
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - REPAIR_DB_PATH=/app/data/repair_advisor.db
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - ALLOW_LAN_ACCESS=${ALLOW_LAN_ACCESS:-false}
+      - OCR_MAX_EDGE=${OCR_MAX_EDGE:-1600}
+      - RATE_LIMIT_ENABLED=${RATE_LIMIT_ENABLED:-true}
+      - RATE_LIMIT_OCR_PER_MIN=${RATE_LIMIT_OCR_PER_MIN:-20}
+      - RATE_LIMIT_CHAT_PER_MIN=${RATE_LIMIT_CHAT_PER_MIN:-30}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - OPENAI_VISION_MODEL=${OPENAI_VISION_MODEL:-}
+      - OPENAI_CHAT_MODEL=${OPENAI_CHAT_MODEL:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
+      - GEMINI_VISION_MODEL=${GEMINI_VISION_MODEL:-}
+      - GEMINI_CHAT_MODEL=${GEMINI_CHAT_MODEL:-}

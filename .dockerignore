@@ -1,0 +1,14 @@
+.venv/
+venv/
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+backend/repair_advisor.db
+backend/uploads/*
+data/
+uploads/
+.DS_Store
+*.cmd
+work/
